@@ -84,8 +84,8 @@ def _factor(n: int, out: dict) -> None:
 
 
 def sigma(x: int) -> int:
-    if x == 1:
-        return 1
+    if x <= 1:
+        return x  # sigma(0) = 0 by convention here; sigma(1) = 1
     factors = {}
     n = x
     for p in _SMALL:
