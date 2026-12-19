@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Divisor Sum Sprint: sigma(X) for up to 128 integers below 2^62.
+"""Divisor Sum Sprint entry.
 
-Strategy: strip small prime factors by trial division, then factor the
-remainder with deterministic Miller-Rabin (exact below 2^64) and Pollard's
-rho with batched gcd. Sigma is multiplicative, so it falls out of the
-prime factorisation directly.
+For each X (up to 128 values, each below 2^62) print sigma(X), the sum
+of its divisors. The route: trial-divide by the first twelve primes,
+then split what remains with deterministic Miller-Rabin (exact below
+2^64) plus Pollard's rho with batched gcd. Sigma is multiplicative, so
+once the prime factorisation is known the answer is a product over
+prime powers. Repeated inputs are answered from a cache.
 """
 import sys
 from math import gcd
